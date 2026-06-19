@@ -1,0 +1,163 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-emerald: var(--accent-emerald);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.145 0 0);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.955 0 0);
+  --ink: oklch(0.145 0 0);
+  --ink-soft: oklch(0.45 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.18 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: oklch(0.18 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.18 0 0);
+  --accent-amber: oklch(0.78 0.16 75);
+  --accent-emerald: oklch(0.72 0.16 155);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0 0 / 0.6);
+  --input: oklch(0.92 0 0);
+  --ring: oklch(0.18 0 0);
+}
+
+.dark {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.98 0 0);
+  --surface: oklch(0.17 0 0);
+  --surface-2: oklch(0.21 0 0);
+  --ink: oklch(0.98 0 0);
+  --ink-soft: oklch(0.65 0 0);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.21 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.21 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.21 0 0);
+  --accent-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.7 0 0);
+}
+
+@keyframes deli-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes deli-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes deli-ticker {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@utility animate-rise {
+  animation: deli-slide-up 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@utility animate-soft-fade {
+  animation: deli-fade 0.4s ease-out both;
+}
+@utility animate-ticker {
+  animation: deli-ticker 0.6s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .font-mono { font-family: var(--font-mono); }
+
+  /* Global cursor: pointer — applied to all interactive elements site-wide */
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="link"],
+  select,
+  label[for],
+  summary,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="file"],
+  [tabindex]:not([tabindex="-1"]):not(input):not(textarea) {
+    cursor: pointer;
+  }
+}
+
+/* Theme overlays — applied via class on <html>. They invert/tint the whole
+   page so the existing utility-class palette stays untouched, then restore
+   media (img/video/iframe) to their natural appearance. */
+html.theme-light { filter: none; background: #fafafa; }
+html.theme-dark { filter: invert(1) hue-rotate(180deg); background: #000; color-scheme: dark; }
+html.theme-dark img,
+html.theme-dark video,
+html.theme-dark iframe,
+html.theme-dark canvas,
+html.theme-dark svg.preserve-color,
+html.theme-dark [data-no-invert] { filter: invert(1) hue-rotate(180deg); }
+html.theme-eye-comfort { filter: sepia(0.3) saturate(0.9) brightness(0.97); }
+html.theme-light, html.theme-dark, html.theme-eye-comfort { transition: filter 0.25s ease; }
+
+.sm\:grid-cols-24 { grid-template-columns: repeat(24, minmax(0, 1fr)); }
+
